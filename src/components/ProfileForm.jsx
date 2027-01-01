@@ -29,10 +29,11 @@ function ProfileForm() {
       setProfile((prev) => ({
         ...prev,
         address: {
-          ...prev.address,
+          country: value,
           city: "",
         },
       }));
+      return
     }
 
     if (name.split(".").length > 1) {
@@ -56,7 +57,7 @@ function ProfileForm() {
 
   // Reset form
   const handleReset = () => {
-    setCustomer(INITIAL_CUSTOMER);
+    setProfile(INITIAL_PROFILE);
     setIsSubmitted(false);
   };
 
@@ -74,7 +75,7 @@ function ProfileForm() {
         <h3>Profile Information</h3>
 
         <div className="form-group">
-          <label htmlFor="nameeee">Full Name</label>
+          <label htmlFor="name">Full Name</label>
           <input
             id="nameId"
             name="name"
@@ -88,6 +89,7 @@ function ProfileForm() {
           <label htmlFor="email">Email</label>
           <input
             name="email"
+            type="email"
             value={profile.email}
             onChange={handleChange}
             required
@@ -153,7 +155,7 @@ function ProfileForm() {
             ) : (
               <>
                 <option value="">Select City</option>
-                <option value="Cairo">Riyadh</option>
+                <option value="Riyadh">Riyadh</option>
               </>
             )}
           </select>
