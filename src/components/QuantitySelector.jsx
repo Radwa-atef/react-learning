@@ -1,26 +1,19 @@
+import "../style.css";
 
-import '../style.css';
+function QuantitySelector({ min, max, value, onDecrease, onIncrease }) {
+  return (
+    <div className="flex-style">
+      <button onClick={onDecrease} disabled={value <= min}>
+        -
+      </button>
 
-function QuantitySelector ({ min, max, value, onDecrease, onIncrease }) {
-    return (
-            <div className="flex-style">
-          <button
-            onClick={onDecrease}
-            disabled={value <= min}
-          >
-            -
-          </button>
+      <span>{value}</span>
 
-          <span>{value}</span>
-
-          <button
-            onClick={onIncrease}
-            disabled={value >= max}
-          >
-            +
-          </button>
-          </div>
-    )
+      <button onClick={onIncrease} disabled={value >= max}>
+        +
+      </button>
+    </div>
+  );
 }
 
-export default QuantitySelector
+export default QuantitySelector;

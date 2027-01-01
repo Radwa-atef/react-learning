@@ -1,10 +1,7 @@
-import '../style.css';
-import {
-  MIN_QUANTITY,
-  MAX_QUANTITY,
-} from '../constants/cart';
+import "../style.css";
+import { MIN_QUANTITY, MAX_QUANTITY } from "../constants/cart";
 
-import QuantitySelector from "./QuantitySelector"
+import QuantitySelector from "./QuantitySelector";
 
 function ProductItem({ item, onUpdateQuantity }) {
   return (
@@ -17,12 +14,12 @@ function ProductItem({ item, onUpdateQuantity }) {
       <div className="flex-style">
         <p>Quantity</p>
 
-        <QuantitySelector 
-        min={MIN_QUANTITY} 
-        max={MAX_QUANTITY} 
-        value={item.quantity}
-        onDecrease={()=> onUpdateQuantity(item.id, -1)} 
-        onIncrease={()=> onUpdateQuantity(item.id, 1)} 
+        <QuantitySelector
+          min={MIN_QUANTITY}
+          max={MAX_QUANTITY}
+          value={item.quantity}
+          onDecrease={() => onUpdateQuantity(item.id, -1)}
+          onIncrease={() => onUpdateQuantity(item.id, 1)}
         />
       </div>
 
